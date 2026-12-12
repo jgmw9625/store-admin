@@ -1,0 +1,15 @@
+{
+  "printWidth": 80,
+  "semi": false,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "pugClassNotation": "attribute",
+  "pugIdNotation": "as-is",
+  "tailwindStylesheet": "./src/assets/main.css",
+  "tailwindAttributes": ["class"],
+  "plugins": [
+    "@prettier/plugin-pug",
+    "prettier-plugin-tailwindcss"
+  ]
+}
