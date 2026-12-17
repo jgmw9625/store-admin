@@ -35,6 +35,11 @@ export class CredentialService implements ICredentialService {
       { method: 'GET', auth: true }
     )
   }
+
+  // 4. 登出：目前後端未提供登出 API，僅清除前端 token
+  logout: ICredentialService['logout'] = async () => {
+    tokenStorage.clear()
+  }
 }
 
 export const credentialService: ICredentialService = new CredentialService()

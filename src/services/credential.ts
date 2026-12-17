@@ -23,4 +23,7 @@ export type ICredentialService = {
   ): Promise<AccessTokenResponse>
 
   getUserInfo(): Promise<UserInfo>
+
+  // 登出：清除本機 authToken 與記憶體中的 accessToken
+  logout(): Promise<void>
 }
