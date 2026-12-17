@@ -12,6 +12,7 @@
     "lint-fix": "eslint . --fix && prettier --write \"src/**/*.{js,ts,vue,json,css,scss}\""
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@vueuse/core": "^15.1.0",
     "element-plus": "^2.14.9",
     "pinia": "^4.1.0",
