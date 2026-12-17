@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-  ElForm,
-  ElFormItem,
-  ElInput,
-  ElButton,
-  ElMessage,
-} from 'element-plus'
+import { ElForm, ElFormItem, ElInput, ElButton, ElMessage } from 'element-plus'
 import { ref } from 'vue'
 import { credentialService } from '@/services'
 import { useRouter } from 'vue-router'
