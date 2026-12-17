@@ -4,3 +4,11 @@
   margin: 0;
   font-weight: normal;
 }
+
+/* 日期選擇器面板：視窗過矮或過窄時可捲動，避免被裁切（定位設定見 composable/date-picker-popper.ts） */
+.el-picker__popper .el-picker-panel {
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+}

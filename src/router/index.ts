@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LayoutView from '@/views/LayoutView.vue'
+import HomeView from '@/views/HomeView.vue'
+import EventView from '@/views/EventView.vue'
 import LonginView from '@/views/LoginView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import { routerGuard } from './router-guard'
@@ -12,9 +14,23 @@ const router = createRouter({
       path: '/',
       name: 'layout',
       component: LayoutView,
+      // 以名稱 layout 導向時（登入成功、守衛導回首頁）落在首頁
+      redirect: { name: 'home' },
       meta: {
         requiresAuth: true, // 需要登入才能訪問
       },
+      children: [
+        {
+          path: '',
+          name: 'home',
+          component: HomeView,
+        },
+        {
+          path: 'events',
+          name: 'events',
+          component: EventView,
+        },
+      ],
     },
     {
       path: '/login',
