@@ -4,6 +4,7 @@ import HomeView from '@/views/HomeView.vue'
 import EventView from '@/views/EventView.vue'
 import LonginView from '@/views/LoginView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import GoodsView from '@/views/GoodsView.vue'
 import { routerGuard } from './router-guard'
 import { onAuthExpired } from '@/services/utils/token-storage'
 
@@ -29,6 +30,11 @@ const router = createRouter({
           path: 'events',
           name: 'events',
           component: EventView,
+        },
+        {
+          path: 'goods',
+          name: 'goods',
+          component: GoodsView,
         },
       ],
     },

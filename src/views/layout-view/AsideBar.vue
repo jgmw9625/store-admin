@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar, HomeFilled } from '@element-plus/icons-vue'
+import { Calendar, Goods, HomeFilled } from '@element-plus/icons-vue'
 import AsideNavItem from './aside-bar/AsideNavItem.vue'
 import HamburgerButton from './aside-bar/HamburgerButton.vue'
 
@@ -14,6 +14,7 @@ defineEmits<{
 const menuItems = [
   { name: 'home', label: '首頁', icon: HomeFilled, exact: true },
   { name: 'events', label: '活動管理', icon: Calendar, exact: false },
+  { name: 'goods', label: '商品列表', icon: Goods, exact: false },
 ]
 </script>
 
