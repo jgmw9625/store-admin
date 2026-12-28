@@ -45,19 +45,24 @@ async function rawRequest<T>(
 let refreshing: Promise<string> | null = null
 
 function refreshAccessToken(): Promise<string> {
-  refreshing ??= (async () => {
-    const authToken = tokenStorage.getAuthToken()
-    if (!authToken) throw new HttpError('尚未登入', 401)
+  if (refreshing === null || refreshing === undefined) {
+    refreshing = (async () => {
+      const authToken = tokenStorage.getAuthToken()
+      if (!authToken) throw new HttpError('尚未登入', 401)
 
-    const res = await rawRequest<AccessTokenResponse>('/auth/getAccesstoken', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${authToken}` },
+      const res = await rawRequest<AccessTokenResponse>(
+        '/auth/getAccesstoken',
+        {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${authToken}` },
+        }
+      )
+      tokenStorage.setAccessToken(res.accessToken)
+      return res.accessToken
+    })().finally(() => {
+      refreshing = null
     })
-    tokenStorage.setAccessToken(res.accessToken)
-    return res.accessToken
-  })().finally(() => {
-    refreshing = null
-  })
+  }
 
   return refreshing
 }
