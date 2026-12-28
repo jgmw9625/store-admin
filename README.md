@@ -1,5 +1,11 @@
 # .
 
+## 線上網址
+
+https://jgmw9625.github.io/store-admin/
+
+推送到 `main` 後，GitHub Actions 會自動部署到 GitHub Pages。
+
 This template should help get you started developing with Vue 3 in Vite.
 
 ## Recommended IDE Setup
