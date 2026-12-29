@@ -61,10 +61,9 @@ const rules: FormRules = {
 
 // 預覽調整後的庫存
 const afterStock = computed(() => {
-  if (!props.goods || formData.quantity === null) return null
-  const delta =
-    formData.mode === 'increase' ? formData.quantity : -formData.quantity
-  return props.goods.stock + delta
+  const params = toAdjustStockParams(formData)
+  if (!props.goods || !params) return null
+  return props.goods.stock + params.delta
 })
 
 // 切換增加／減少時重新驗證數量

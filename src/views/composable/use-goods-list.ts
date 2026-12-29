@@ -11,7 +11,10 @@ import {
 } from '@/views/composable/use-query'
 import { goodsService } from '@/services'
 import type { GetGoodsListParams } from '@/services/goods'
-import type { GoodsSearchForm } from '@/use-cases/goods/defined'
+import {
+  GOODS_ID_PATTERN,
+  type GoodsSearchForm,
+} from '@/use-cases/goods/defined'
 import {
   PAGE_SIZES,
   DEFAULT_PAGE_SIZE,
@@ -21,6 +24,35 @@ import {
 const decodeStatus = (raw: string | undefined): GoodsStatus | undefined =>
   GOODS_STATUSES.find((status) => status === raw)
 
+const decodeId = (raw: string | undefined): string => {
+  if (raw && GOODS_ID_PATTERN.test(raw)) return raw
+  return ''
+}
+
+// 價格允許 0；格式錯誤或負數視為未填
+const decodePrice = (raw: string | undefined): number | null => {
+  if (raw && /^\d+$/.test(raw)) return Number(raw)
+  return null
+}
+
+type PriceRange = {
+  minPrice: number | null
+  maxPrice: number | null
+}
+
+// 網址被改成最低價大於最高價時，整組價格條件不套用
+const decodePriceRange = (
+  rawMin: string | undefined,
+  rawMax: string | undefined
+): PriceRange => {
+  const minPrice = decodePrice(rawMin)
+  const maxPrice = decodePrice(rawMax)
+  if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
+    return { minPrice: null, maxPrice: null }
+  }
+  return { minPrice, maxPrice }
+}
+
 // 記在網址 query 的內容：搜尋條件與分頁
 type GoodsListQuery = GoodsSearchForm & {
   page: number
@@ -28,33 +60,46 @@ type GoodsListQuery = GoodsSearchForm & {
 }
 
 const goodsListQueryCodec: QueryCodec<GoodsListQuery> = {
-  keys: ['id', 'name', 'status', 'page', 'pageSize'],
+  keys: ['id', 'name', 'status', 'minPrice', 'maxPrice', 'page', 'pageSize'],
   decode: (query) => {
     const pageSize = decodePositiveInt(
       getQueryString(query, 'pageSize'),
       DEFAULT_PAGE_SIZE
     )
+    const priceRange = decodePriceRange(
+      getQueryString(query, 'minPrice'),
+      getQueryString(query, 'maxPrice')
+    )
     return {
-      id: getQueryString(query, 'id') ?? '',
+      // 後端只接受正整數 id，網址被改成其他內容時忽略
+      id: decodeId(getQueryString(query, 'id')),
       name: getQueryString(query, 'name') ?? '',
       status: decodeStatus(getQueryString(query, 'status')),
+      minPrice: priceRange.minPrice,
+      maxPrice: priceRange.maxPrice,
       page: decodePositiveInt(getQueryString(query, 'page'), DEFAULT_PAGE),
       // 網址被改成後端不接受的筆數時退回預設值
       pageSize: PAGE_SIZES.includes(pageSize) ? pageSize : DEFAULT_PAGE_SIZE,
     }
   },
   // 空值與預設值不寫進網址，沒搜尋時網址保持乾淨
-  encode: (value) =>
-    compactQuery({
+  encode: (value) => {
+    let page: string | undefined
+    if (value.page !== DEFAULT_PAGE) page = String(value.page)
+
+    let pageSize: string | undefined
+    if (value.pageSize !== DEFAULT_PAGE_SIZE) pageSize = String(value.pageSize)
+
+    return compactQuery({
       id: value.id.trim(),
       name: value.name.trim(),
       status: value.status,
-      page: value.page === DEFAULT_PAGE ? undefined : String(value.page),
-      pageSize:
-        value.pageSize === DEFAULT_PAGE_SIZE
-          ? undefined
-          : String(value.pageSize),
-    }),
+      minPrice: value.minPrice?.toString(),
+      maxPrice: value.maxPrice?.toString(),
+      page,
+      pageSize,
+    })
+  },
 }
 
 export const useGoodsList = () => {
@@ -68,6 +113,8 @@ export const useGoodsList = () => {
     id: initial.id,
     name: initial.name,
     status: initial.status,
+    minPrice: initial.minPrice,
+    maxPrice: initial.maxPrice,
   })
   const pagination = reactive({
     page: initial.page,
@@ -89,6 +136,8 @@ export const useGoodsList = () => {
     if (query.id.trim()) params.id = query.id.trim()
     if (query.name.trim()) params.name = query.name.trim()
     if (query.status) params.status = query.status
+    if (query.minPrice !== null) params.minPrice = query.minPrice
+    if (query.maxPrice !== null) params.maxPrice = query.maxPrice
     return params
   }
 

@@ -3,6 +3,9 @@ import { notifyAuthExpired, tokenStorage } from './token-storage'
 
 const BASE_URL: string = import.meta.env.VITE_BACKEND_ENDPOINT ?? ''
 
+/** 後端成功回應的外層格式 */
+export type ApiResponse<T> = { success: true; data: T }
+
 export class HttpError extends Error {
   constructor(
     message: string,

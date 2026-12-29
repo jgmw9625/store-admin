@@ -1,13 +1,16 @@
 import type { Goods, GoodsStatus } from '@/entities'
 
 export type GetGoodsListParams = {
-  // 比照活動 API：pageSize 最大 50
+  // pageSize 最大 50
   page: number
   pageSize: number
   id?: string
   // 名稱模糊搜尋
   name?: string
   status?: GoodsStatus
+  // 價格區間（新台幣整數，含邊界），可只傳一邊
+  minPrice?: number
+  maxPrice?: number
 }
 
 export type GetGoodsListResponse = {
@@ -24,7 +27,11 @@ export type CreateGoodsParams = {
 }
 
 // 編輯不含庫存：庫存會隨訂單變動，直接覆蓋會造成超賣，要調整請用 adjustGoodsStock
-export type UpdateGoodsParams = Omit<CreateGoodsParams, 'stock'>
+export type UpdateGoodsParams = {
+  name: string
+  // 新台幣，整數
+  price: number
+}
 
 export type AdjustGoodsStockParams = {
   // 非 0 整數：正數增加、負數減少
