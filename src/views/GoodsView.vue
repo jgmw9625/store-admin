@@ -110,7 +110,7 @@ div(class='flex flex-col gap-4')
     el-table-column(label='價格', width='130', :formatter='formatPrice')
     el-table-column(label='庫存', width='160')
       template(#default='{ row }')
-        el-tag(v-if='row.stock === 0', type='danger', class='ml-2') 缺貨
+        el-tag(v-if='row.stock === 0', type='danger') 缺貨
         span(v-else) {{ row.stock }}
 
     el-table-column(

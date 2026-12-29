@@ -87,13 +87,15 @@ const save = async () => {
     visible.value = false
     emit('saved')
   } catch (error) {
-    ElMessage.error(isCreate.value ? '新增失敗' : '編輯失敗')
-    errorMessage.value =
-      error instanceof Error
-        ? error.message
-        : isCreate.value
-          ? '新增失敗，請稍後再試'
-          : '編輯失敗，請稍後再試'
+    let failMessage = '編輯失敗'
+    if (isCreate.value) failMessage = '新增失敗'
+    ElMessage.error(failMessage)
+
+    if (error instanceof Error) {
+      errorMessage.value = error.message
+    } else {
+      errorMessage.value = `${failMessage}，請稍後再試`
+    }
   } finally {
     isSaving.value = false
   }

@@ -1,9 +1,6 @@
 import type { GetEventsParams, IEventService, SaveEventParams } from '../event'
-import { request } from '../utils/fetch-request'
+import { request, type ApiResponse } from '../utils/fetch-request'
 import type { Event } from '@/entities'
-
-// 後端成功回應的外層格式
-type ApiResponse<T> = { success: true; data: T }
 
 // 後端活動資料：日期為 ISO 8601 字串
 type EventDto = Omit<Event, 'startDateTime' | 'endDateTime'> & {
