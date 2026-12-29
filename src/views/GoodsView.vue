@@ -93,7 +93,7 @@ onMounted(fetchGoodsList)
 <template lang="pug">
 div(class='flex flex-col gap-4')
   //- 標題
-  h1(class='text-[24px]') 商品列表
+  h1(class='text-[24px]') 商品管理
 
   //- 搜尋列
   search-form(:initial-value='query', :loading='isLoading', @search='searchBy')
