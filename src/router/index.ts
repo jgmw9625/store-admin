@@ -5,6 +5,7 @@ import EventView from '@/views/EventView.vue'
 import LonginView from '@/views/LoginView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import GoodsView from '@/views/GoodsView.vue'
+import MemberView from '@/views/MemberView.vue'
 import { routerGuard } from './router-guard'
 import { onAuthExpired } from '@/services/utils/token-storage'
 
@@ -35,6 +36,11 @@ const router = createRouter({
           path: 'goods',
           name: 'goods',
           component: GoodsView,
+        },
+        {
+          path: 'members',
+          name: 'members',
+          component: MemberView,
         },
       ],
     },
