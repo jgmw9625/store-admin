@@ -8,8 +8,8 @@ export type ToEntity = (form: GoodsForm) => CreateGoodsParams | undefined
  * 必填的數字欄位仍為空時回傳 undefined，呼叫端必須處理，不會送出不完整的資料。
  */
 export const toEntity: ToEntity = (form) => {
-  const { price, stock } = form
+  const { price, stock, imageUrl } = form
   if (price === null || stock === null) return undefined
 
-  return { name: form.name.trim(), price, stock }
+  return { name: form.name.trim(), price, stock, imageUrl }
 }

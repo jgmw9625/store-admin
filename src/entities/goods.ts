@@ -9,5 +9,7 @@ export type Goods = {
   price: number
   stock: number
   status: GoodsStatus
+  // Cloudinary 圖片網址，沒有圖片為 null
+  imageUrl: string | null
   updatedAt: Date
 }

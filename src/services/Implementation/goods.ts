@@ -9,6 +9,7 @@ type GoodsDto = {
   price: Goods['price']
   stock: Goods['stock']
   status: Goods['status']
+  imageUrl: Goods['imageUrl']
   updatedAt: string
 }
 
@@ -20,6 +21,7 @@ const toGoods = (dto: GoodsDto): Goods => {
     price: dto.price,
     stock: dto.stock,
     status: dto.status,
+    imageUrl: dto.imageUrl,
     updatedAt: new Date(dto.updatedAt),
   }
 }

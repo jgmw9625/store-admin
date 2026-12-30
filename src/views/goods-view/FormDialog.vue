@@ -17,6 +17,7 @@ import type { GoodsForm } from '@/use-cases/goods/defined'
 import { getEmptyFormData } from '@/use-cases/goods/get-empty-form-data'
 import { fromEntity } from '@/use-cases/goods/from-entity'
 import { toEntity } from '@/use-cases/goods/to-entity'
+import ImageUpload from './ImageUpload.vue'
 
 const props = defineProps<{
   goods: Goods | null
@@ -31,6 +32,9 @@ const visible = defineModel<boolean>({ required: true })
 const formRef = ref<FormInstance>()
 const isSaving = ref(false)
 const errorMessage = ref('')
+const isUploading = ref(false)
+// 每次開啟換一個 key，上一次還沒傳完的圖片不會套到這次的表單
+const openCount = ref(0)
 
 const formData = reactive<GoodsForm>(getEmptyFormData())
 
@@ -61,11 +65,13 @@ watch(visible, (isOpen) => {
   if (!isOpen) return
   Object.assign(formData, fromEntity(props.goods))
   errorMessage.value = ''
+  isUploading.value = false
+  openCount.value++
   formRef.value?.clearValidate()
 })
 
 const save = async () => {
-  if (isSaving.value) return
+  if (isSaving.value || isUploading.value) return
   // 先驗證再轉換：未填數字時要讓表單顯示錯誤提示，不能直接略過
   const valid = await formRef.value?.validate().catch(() => false)
   const params = toEntity(formData)
@@ -79,6 +85,7 @@ const save = async () => {
       await goodsService.updateGoods(props.goods.id, {
         name: params.name,
         price: params.price,
+        imageUrl: params.imageUrl,
       })
     } else {
       await goodsService.createGoods(params)
@@ -118,9 +125,16 @@ el-dialog(v-model='visible', :title='isCreate ? "新增商品" : "編輯商品"'
         controls-position='right',
         placeholder='請輸入價格'
       )
+    el-form-item(label='圖片')
+      image-upload(
+        :key='openCount',
+        v-model='formData.imageUrl',
+        v-model:uploading='isUploading'
+      )
     el-form-item(v-if='goods', label='庫存')
-      span {{ goods.stock }}
-      span(class='ml-2 text-xs text-gray-400') 庫存請用「調整庫存」修改
+      div(class='flex flex-col')
+        span {{ goods.stock }}
+        span(class='text-xs text-red-400') 庫存請用「調整庫存」修改
     el-form-item(v-else, label='初始庫存', prop='stock')
       el-input-number(
         v-model='formData.stock',
@@ -132,5 +146,10 @@ el-dialog(v-model='visible', :title='isCreate ? "新增商品" : "編輯商品"'
     p(v-if='errorMessage', class='text-sm text-red-500') {{ errorMessage }}
   template(#footer)
     el-button(@click='visible = false') 取消
-    el-button(type='primary', :loading='isSaving', @click='save') {{ isCreate ? '新增' : '儲存' }}
+    el-button(
+      type='primary',
+      :loading='isSaving',
+      :disabled='isUploading',
+      @click='save'
+    ) {{ isCreate ? '新增' : '儲存' }}
 </template>

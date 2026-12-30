@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import {
   ElButton,
+  ElImage,
   ElPagination,
   ElSwitch,
   ElTable,
@@ -20,6 +21,7 @@ import FormDialog from './goods-view/FormDialog.vue'
 import SearchForm from './goods-view/SearchForm.vue'
 import { PAGE_SIZES } from '@/use-cases/pagination'
 import { dateTimeFormat } from '@/utils/date-time-format'
+import { getThumbnailUrl } from '@/utils/cloudinary-thumbnail'
 
 const {
   query,
@@ -106,6 +108,17 @@ div(class='flex flex-col gap-4')
   el-table(v-loading='isLoading', :data='goodsList', row-key='id', stripe)
     template(#empty) 查無符合條件的商品
     el-table-column(prop='id', label='ID', width='80')
+    el-table-column(label='圖片', width='90')
+      template(#default='{ row }')
+        el-image(
+          v-if='row.imageUrl',
+          :src='getThumbnailUrl(row.imageUrl)',
+          :preview-src-list='[row.imageUrl]',
+          :alt='row.name',
+          preview-teleported,
+          class='h-12 w-12 rounded'
+        )
+        span(v-else, class='text-gray-400') －
     el-table-column(prop='name', label='商品名稱', min-width='200')
     el-table-column(label='價格', width='130', :formatter='formatPrice')
     el-table-column(label='庫存', width='160')

@@ -18,20 +18,13 @@ export type GetGoodsListResponse = {
   total: number
 }
 
-export type CreateGoodsParams = {
-  name: string
-  // 新台幣，整數
-  price: number
-  // 初始庫存
-  stock: number
-}
+export type CreateGoodsParams = Pick<
+  Goods,
+  'name' | 'price' | 'stock' | 'imageUrl'
+>
 
 // 編輯不含庫存：庫存會隨訂單變動，直接覆蓋會造成超賣，要調整請用 adjustGoodsStock
-export type UpdateGoodsParams = {
-  name: string
-  // 新台幣，整數
-  price: number
-}
+export type UpdateGoodsParams = Pick<Goods, 'name' | 'price' | 'imageUrl'>
 
 export type AdjustGoodsStockParams = {
   // 非 0 整數：正數增加、負數減少

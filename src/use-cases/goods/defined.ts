@@ -31,4 +31,9 @@ export type GoodsForm = {
   name: string
   price: number | null
   stock: number | null
+  imageUrl: string | null
 }
+
+// 商品圖片限制
+export const GOODS_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+export const GOODS_IMAGE_MAX_SIZE = 5 * 1024 * 1024
