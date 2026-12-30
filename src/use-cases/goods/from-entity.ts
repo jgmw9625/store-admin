@@ -8,5 +8,10 @@ export type FromEntity = (goods: Goods | null) => GoodsForm
 export const fromEntity: FromEntity = (goods) => {
   if (!goods) return getEmptyFormData()
 
-  return { name: goods.name, price: goods.price, stock: goods.stock }
+  return {
+    name: goods.name,
+    price: goods.price,
+    stock: goods.stock,
+    imageUrl: goods.imageUrl,
+  }
 }
